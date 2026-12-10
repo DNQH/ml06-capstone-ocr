@@ -1,0 +1,11 @@
+{
+  "total_images": 260,
+  "total_word_crops": 2086,
+  "yolo_yaml": "/Users/duongnguyenquochung/Desktop/Ba\u0309n sao ML_DL_ Final_Project/data/yolo_dataset/data.yaml",
+  "splits_crops": {
+    "train": 1558,
+    "val": 303,
+    "test": 225
+  },
+  "vocab_size": 45
+}

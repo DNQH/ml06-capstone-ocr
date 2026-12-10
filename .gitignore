@@ -1,0 +1,30 @@
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# Raw/intermediate training datasets & runs (keep trained weights & sample images!)
+data/raw/
+data/yolo_dataset/
+data/crnn_dataset/
+runs/
+wandb/
+
+# Runtime telemetry DB & scratch configs (auto-created at runtime)
+reports/inference_logs.db
+reports/inference_logs.db-*
+reports/.ultralytics/
+
+# Local helper notes & assignment PDF (not pushed to GitHub)
+HUONG_DAN_NOP_BAI_VA_QUAY_VIDEO.md
+src/deploy_hf_space.py
+*.pdf
+
+# macOS
+.DS_Store
