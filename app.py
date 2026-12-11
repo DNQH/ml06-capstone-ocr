@@ -17,6 +17,9 @@ import numpy as np
 import pandas as pd
 from PIL import Image
 import streamlit as st
+import torch
+
+torch.set_num_threads(2)
 
 from src.generate_samples import generate_demo_samples
 from src.monitoring import InferenceMonitor
