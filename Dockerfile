@@ -18,7 +18,7 @@ RUN useradd -m -u 1000 appuser
 WORKDIR /app
 
 COPY requirements.txt ./
-RUN pip install --upgrade pip && pip install -r requirements.txt
+RUN pip install --upgrade pip && pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements.txt
 
 COPY --chown=appuser:appuser . .
 RUN mkdir -p /app/reports /app/samples && chown -R appuser:appuser /app

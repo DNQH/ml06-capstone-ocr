@@ -27,8 +27,8 @@ jobs:
       - name: Install Python dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt
+          pip install -r requirements.txt pytest>=8.0.0
 
       - name: Run automated unit tests (Pytest)
         run: |
-          pytest tests/ -v
+          python -m pytest tests/ -v
