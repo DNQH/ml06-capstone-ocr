@@ -1,1 +1,3 @@
 libgl1
+libgstreamer1.0-0
+fonts-dejavu-core

@@ -22,7 +22,7 @@ jobs:
       - name: Install system dependencies for OpenCV
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends libgl1 libglib2.0-0
+          sudo apt-get install -y --no-install-recommends libgl1 libgstreamer1.0-0 fonts-dejavu-core
 
       - name: Install Python dependencies
         run: |

@@ -9,7 +9,7 @@ import os
 from pathlib import Path
 from typing import Dict, Optional
 
-os.environ.setdefault("YOLO_CONFIG_DIR", str(Path("reports/.ultralytics").resolve()))
+os.environ.setdefault("YOLO_CONFIG_DIR", "/tmp/ultralytics")
 os.environ.setdefault("MPLCONFIGDIR", "/tmp/mplconfig")
 
 import cv2

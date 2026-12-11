@@ -1,8 +1,4 @@
 [server]
-headless = true
-port = 7860
-enableCORS = false
-enableXsrfProtection = false
 maxUploadSize = 25
 
 [browser]
