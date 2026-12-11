@@ -1,4 +1,4 @@
-FROM python:3.12-slim
+FROM python:3.12-slim-bookworm
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
@@ -13,12 +13,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     fonts-dejavu-core \
     && rm -rf /var/lib/apt/lists/*
 
-# Hugging Face Spaces runs containers as non-root user UID 1000
 RUN useradd -m -u 1000 appuser
 WORKDIR /app
 
 COPY requirements.txt ./
-RUN pip install --upgrade pip && pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements.txt
+RUN pip install --upgrade pip && pip install -r requirements.txt
 
 COPY --chown=appuser:appuser . .
 RUN mkdir -p /app/reports /app/samples && chown -R appuser:appuser /app
@@ -26,4 +25,4 @@ RUN mkdir -p /app/reports /app/samples && chown -R appuser:appuser /app
 USER appuser
 EXPOSE 7860
 
-CMD ["streamlit", "run", "app.py", "--server.port=7860", "--server.address=0.0.0.0"]
+CMD ["sh", "-c", "streamlit run app.py --server.port=${PORT:-7860} --server.address=0.0.0.0 --server.headless=true"]
